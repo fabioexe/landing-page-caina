@@ -1,0 +1,268 @@
+{
+  "site": {
+    "brand": "Nexo Digital",
+    "navigation": [
+      { "label": "Início", "href": "#inicio" },
+      { "label": "Sobre", "href": "#sobre" },
+      { "label": "Como funciona", "href": "#como-funciona" },
+      { "label": "Requisitos", "href": "#requisitos" },
+      { "label": "Depoimentos", "href": "#depoimentos" },
+      { "label": "Catálogo", "href": "#produtos" }
+    ],
+    "hero": {
+      "eyebrow": "Soluções digitais para o seu dia a dia",
+      "title": "Encontre as ferramentas certas para seus projetos",
+      "description": "Explore um catálogo organizado de recursos e soluções digitais. Consulte as informações e escolha o que combina com as suas necessidades.",
+      "primaryCta": { "label": "Explorar catálogo", "href": "#produtos" },
+      "secondaryCta": { "label": "Conhecer a proposta", "href": "#sobre" },
+      "visual": {
+        "title": "Visão geral",
+        "subtitle": "Conteúdo organizado em um só lugar",
+        "highlightLabel": "Destaque da semana",
+        "footerLabel": "Explore o catálogo",
+        "itemsLabel": "itens",
+        "emptyCatalogLabel": "Adicione itens ao catálogo",
+        "badgeTitle": "Comece com facilidade",
+        "badgeSubtitle": "Informações sempre à mão"
+      },
+      "highlights": [
+        "Informações organizadas",
+        "Atendimento para dúvidas",
+        "Conteúdo atualizado"
+      ],
+      "stats": [
+        { "icon": "mdi-apps", "value": "Vários", "label": "itens no catálogo" },
+        { "icon": "mdi-devices", "value": "Multi", "label": "plataformas" },
+        { "icon": "mdi-shield-check-outline", "value": "Claro", "label": "processo de consulta" },
+        { "icon": "mdi-face-agent", "value": "Humano", "label": "canal de atendimento" }
+      ]
+    },
+    "about": {
+      "eyebrow": "Sobre o projeto",
+      "title": "Uma experiência simples para encontrar o que você procura",
+      "paragraphs": [
+        "Este espaço reúne informações sobre produtos e recursos digitais em uma navegação direta e fácil de consultar.",
+        "Cada item pode apresentar detalhes, categoria e plataforma. Os dados desta página são exemplos e podem ser substituídos no arquivo JSON do projeto."
+      ],
+      "features": [
+        {
+          "icon": "mdi-format-list-bulleted",
+          "title": "Tudo organizado",
+          "description": "Itens agrupados em um catálogo de consulta rápida."
+        },
+        {
+          "icon": "mdi-magnify",
+          "title": "Busca simples",
+          "description": "Encontre opções por nome, categoria ou plataforma."
+        },
+        {
+          "icon": "mdi-cellphone-link",
+          "title": "Responsivo",
+          "description": "Layout adaptado para celular, tablet e computador."
+        },
+        {
+          "icon": "mdi-theme-light-dark",
+          "title": "Tema à sua escolha",
+          "description": "Alterne entre aparência clara e modo noturno."
+        }
+      ]
+    },
+    "process": {
+      "eyebrow": "Etapas",
+      "title": "Como funciona",
+      "description": "Uma sequência simples para consultar as informações e entrar em contato.",
+      "steps": [
+        {
+          "icon": "mdi-magnify",
+          "title": "Explore o catálogo",
+          "description": "Use a busca e os filtros para localizar uma opção."
+        },
+        {
+          "icon": "mdi-text-box-search-outline",
+          "title": "Confira os detalhes",
+          "description": "Leia a descrição e os requisitos disponíveis para cada item."
+        },
+        {
+          "icon": "mdi-email-fast-outline",
+          "title": "Fale com a equipe",
+          "description": "Envie suas dúvidas pelo canal de contato indicado na página."
+        }
+      ],
+      "details": [
+        {
+          "icon": "mdi-face-agent",
+          "title": "Suporte",
+          "description": "Inclua aqui os canais e horários de atendimento disponíveis."
+        },
+        {
+          "icon": "mdi-cash-refund",
+          "title": "Reembolsos",
+          "description": "Adicione os prazos e as condições de reembolso aplicáveis."
+        }
+      ]
+    },
+    "requirements": {
+      "eyebrow": "Antes de escolher",
+      "title": "Requisitos e compatibilidade",
+      "description": "Exemplos de informações que podem ser mantidas por plataforma no arquivo JSON.",
+      "groups": [
+        {
+          "icon": "mdi-microsoft-windows",
+          "title": "Computador",
+          "items": [
+            { "label": "Sistema operacional", "value": "Versão recente" },
+            { "label": "Memória", "value": "8 GB ou mais" },
+            { "label": "Armazenamento", "value": "Espaço disponível recomendado" }
+          ]
+        },
+        {
+          "icon": "mdi-laptop",
+          "title": "Dispositivos Apple",
+          "items": [
+            { "label": "Sistema operacional", "value": "Versão compatível" },
+            { "label": "Memória", "value": "8 GB ou mais" },
+            { "label": "Compatibilidade", "value": "Confira os detalhes do item" }
+          ]
+        }
+      ]
+    },
+    "testimonials": {
+      "eyebrow": "Experiências",
+      "title": "O que as pessoas valorizam",
+      "description": "Depoimentos demonstrativos. Substitua pelos relatos autorizados antes de publicar.",
+      "items": [
+        {
+          "id": "relato-exemplo-1",
+          "name": "Cliente exemplo",
+          "detail": "Relato demonstrativo",
+          "quote": "As informações estavam bem organizadas e foi fácil encontrar os detalhes que eu precisava."
+        },
+        {
+          "id": "relato-exemplo-2",
+          "name": "Pessoa visitante",
+          "detail": "Relato demonstrativo",
+          "quote": "Consegui comparar as opções e entender rapidamente os próximos passos."
+        },
+        {
+          "id": "relato-exemplo-3",
+          "name": "Usuário exemplo",
+          "detail": "Relato demonstrativo",
+          "quote": "A navegação é direta e o contato para tirar dúvidas está fácil de encontrar."
+        }
+      ]
+    },
+    "catalog": {
+      "eyebrow": "Catálogo",
+      "listTitle": "Lista de itens",
+      "title": "Explore as opções disponíveis",
+      "description": "Pesquise por nome ou categoria e filtre os resultados pela plataforma.",
+      "searchLabel": "Buscar item",
+      "platformLabel": "Plataforma",
+      "results": "{count} itens encontrados",
+      "emptyStateTitle": "Nenhum item encontrado",
+      "emptyState": "Tente outro termo ou plataforma."
+    },
+    "ui": {
+      "catalogButton": "Ver catálogo",
+      "aboutLink": "Saiba como funciona",
+      "productListLink": "Ver cartões de produtos",
+      "productCta": "Saiba mais",
+      "ratingLabel": "Avaliação demonstrativa de cinco estrelas"
+    },
+    "contact": {
+      "eyebrow": "Contato",
+      "title": "Quer saber mais sobre algum item?",
+      "description": "Entre em contato para tirar dúvidas, confirmar informações e conhecer os próximos passos.",
+      "ctaLabel": "Enviar e-mail",
+      "email": "contato@example.com",
+      "href": "mailto:contato@example.com"
+    },
+    "footer": "Conteúdo demonstrativo para personalização."
+  },
+  "products": [
+    {
+      "id": "suite-escritorio",
+      "name": "Suite de Escritório",
+      "platform": "Windows",
+      "category": "Produtividade",
+      "description": "Ferramentas para documentos, planilhas e apresentações.",
+      "price": 35,
+      "currency": "BRL",
+      "image": "",
+      "icon": "mdi-file-document-multiple-outline",
+      "purchaseUrl": "",
+      "active": true,
+      "sortOrder": 1
+    },
+    {
+      "id": "editor-imagens",
+      "name": "Editor de Imagens",
+      "platform": "Windows",
+      "category": "Design",
+      "description": "Recursos de edição e organização para projetos visuais.",
+      "price": 35,
+      "currency": "BRL",
+      "image": "",
+      "icon": "mdi-image-edit-outline",
+      "purchaseUrl": "",
+      "active": true,
+      "sortOrder": 2
+    },
+    {
+      "id": "modelagem-3d",
+      "name": "Modelagem 3D",
+      "platform": "Windows",
+      "category": "Engenharia",
+      "description": "Uma opção demonstrativa para fluxos de modelagem e projeto.",
+      "price": 49,
+      "currency": "BRL",
+      "image": "",
+      "icon": "mdi-cube-scan",
+      "purchaseUrl": "",
+      "active": true,
+      "sortOrder": 3
+    },
+    {
+      "id": "organizador-projetos",
+      "name": "Organizador de Projetos",
+      "platform": "Web",
+      "category": "Produtividade",
+      "description": "Exemplo de recurso para planejar tarefas e acompanhar atividades.",
+      "price": 29,
+      "currency": "BRL",
+      "image": "",
+      "icon": "mdi-calendar-check-outline",
+      "purchaseUrl": "",
+      "active": true,
+      "sortOrder": 4
+    },
+    {
+      "id": "captura-estudio",
+      "name": "Captura de Estúdio",
+      "platform": "macOS",
+      "category": "Fotografia",
+      "description": "Exemplo de ferramenta para organizar e revisar imagens.",
+      "price": 39,
+      "currency": "BRL",
+      "image": "",
+      "icon": "mdi-camera-outline",
+      "purchaseUrl": "",
+      "active": true,
+      "sortOrder": 5
+    },
+    {
+      "id": "visualizador-documentos",
+      "name": "Visualizador de Documentos",
+      "platform": "Web",
+      "category": "Utilitários",
+      "description": "Acesse e consulte documentos em uma interface simplificada.",
+      "price": 19,
+      "currency": "BRL",
+      "image": "",
+      "icon": "mdi-file-eye-outline",
+      "purchaseUrl": "",
+      "active": true,
+      "sortOrder": 6
+    }
+  ]
+}
