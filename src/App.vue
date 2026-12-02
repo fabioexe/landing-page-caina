@@ -6,8 +6,10 @@ import content from './data/site-content.json'
 const theme = useTheme()
 const isDark = computed(() => theme.global.current.value.dark)
 const menuOpen = ref(false)
+const selectedType = ref('todos')
 const selectedPlatform = ref('Todos')
 const searchQuery = ref('')
+const openProductId = ref(null)
 
 const activeProducts = computed(() =>
   content.products
@@ -15,15 +17,23 @@ const activeProducts = computed(() =>
     .sort((left, right) => (left.sortOrder ?? 0) - (right.sortOrder ?? 0)),
 )
 
-const platforms = computed(() => [
-  'Todos',
-  ...new Set(activeProducts.value.map((product) => product.platform)),
-])
+const productTypeCounts = computed(() =>
+  activeProducts.value.reduce((counts, product) => {
+    counts[product.type] = (counts[product.type] || 0) + 1
+    return counts
+  }, {}),
+)
+
+function getProductTypeLabel(typeId) {
+  return content.site.catalog.types.find((type) => type.id === typeId)?.label ?? typeId
+}
 
 const visibleProducts = computed(() => {
   const query = searchQuery.value.trim().toLocaleLowerCase('pt-BR')
 
   return activeProducts.value.filter((product) => {
+    const matchesType =
+      selectedType.value === 'todos' || product.type === selectedType.value
     const matchesPlatform =
       selectedPlatform.value === 'Todos' ||
       product.platform === selectedPlatform.value
@@ -32,13 +42,24 @@ const visibleProducts = computed(() => {
       product.category,
       product.description,
       product.platform,
+      getProductTypeLabel(product.type),
     ]
       .join(' ')
       .toLocaleLowerCase('pt-BR')
 
-    return matchesPlatform && searchableText.includes(query)
+    return matchesType && matchesPlatform && searchableText.includes(query)
   })
 })
+
+watch(visibleProducts, (products) => {
+  if (openProductId.value && !products.some((product) => product.id === openProductId.value)) {
+    openProductId.value = null
+  }
+})
+
+function toggleProduct(productId) {
+  openProductId.value = openProductId.value === productId ? null : productId
+}
 
 function toggleTheme() {
   theme.change(isDark.value ? 'light' : 'dark')
@@ -395,39 +416,6 @@ watch(isDark, (dark) => {
           </v-container>
         </section>
 
-        <section id="lista" class="scroll-mt-20 py-20 sm:py-24">
-          <v-container>
-            <div class="mx-auto max-w-6xl">
-              <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                <div>
-                  <p class="section-eyebrow">{{ content.site.catalog.eyebrow }}</p>
-                  <h2 class="section-title">{{ content.site.catalog.listTitle }}</h2>
-                </div>
-                <a class="inline-flex items-center gap-2 font-semibold text-blue-700 hover:text-blue-800 dark:text-blue-300 dark:hover:text-blue-200" href="#produtos">
-                  {{ content.site.ui.productListLink }}
-                  <v-icon icon="mdi-arrow-down" size="18" />
-                </a>
-              </div>
-              <div class="mt-8 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800">
-                <div
-                  v-for="(product, index) in activeProducts"
-                  :key="product.id"
-                  class="flex flex-col gap-2 border-b border-slate-100 bg-white px-5 py-4 last:border-0 dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between"
-                >
-                  <a class="flex items-start gap-4 sm:items-center" href="#produtos">
-                    <span class="w-7 pt-0.5 text-sm font-semibold text-slate-400 sm:pt-0">{{ String(index + 1).padStart(2, '0') }}</span>
-                    <span>
-                      <span class="block font-semibold text-slate-800 dark:text-slate-100">{{ product.name }}</span>
-                      <span class="mt-1 block text-xs text-slate-500 dark:text-slate-400">{{ product.platform }} · {{ product.category }}</span>
-                    </span>
-                  </a>
-                  <span class="pl-11 font-bold text-blue-700 dark:text-blue-300 sm:pl-0">{{ formatPrice(product) }}</span>
-                </div>
-              </div>
-            </div>
-          </v-container>
-        </section>
-
         <section id="produtos" class="scroll-mt-20 bg-slate-50 py-20 dark:bg-slate-900/50 sm:py-24">
           <v-container>
             <div class="mx-auto max-w-6xl">
@@ -437,73 +425,174 @@ watch(isDark, (dark) => {
                   <h2 class="section-title">{{ content.site.catalog.title }}</h2>
                   <p class="mt-4 max-w-2xl leading-7 text-slate-600 dark:text-slate-300">{{ content.site.catalog.description }}</p>
                 </div>
-                <div class="flex flex-col gap-3 sm:flex-row">
-                  <v-text-field
-                    v-model="searchQuery"
-                    class="min-w-60"
-                    :aria-label="content.site.catalog.searchLabel"
-                    :label="content.site.catalog.searchLabel"
-                    prepend-inner-icon="mdi-magnify"
-                    variant="outlined"
-                    density="comfortable"
-                    hide-details
-                  />
-                  <v-select
-                    v-model="selectedPlatform"
-                    class="min-w-40"
-                    :aria-label="content.site.catalog.platformLabel"
-                    :label="content.site.catalog.platformLabel"
-                    :items="platforms"
-                    variant="outlined"
-                    density="comfortable"
-                    hide-details
-                  />
-                </div>
+              </div>
+
+              <div class="mt-8">
+                <h3 class="font-bold text-slate-900 dark:text-white">Categorias</h3>
+              </div>
+              <div class="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-8">
+                <v-tooltip
+                  v-for="type in content.site.catalog.types"
+                  :key="type.id"
+                  :text="type.label"
+                  location="top"
+                >
+                  <template #activator="{ props }">
+                    <button
+                      v-bind="props"
+                      type="button"
+                      class="flex aspect-square w-full flex-col items-center justify-center gap-0.5 rounded-xl border p-1 text-center transition-colors lg:gap-1 lg:p-2"
+                      :class="selectedType === type.id
+                        ? (isDark ? 'border-blue-400 bg-blue-950/60 text-blue-200' : 'border-blue-600 bg-blue-50 text-blue-800')
+                        : (isDark ? 'border-slate-800 bg-slate-950 text-slate-300 hover:border-blue-700' : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300')"
+                      :aria-label="`${type.label}: ${productTypeCounts[type.id] || 0} ${productTypeCounts[type.id] === 1 ? 'disponível' : 'disponíveis'}`"
+                      :aria-pressed="selectedType === type.id"
+                      @click="selectedType = type.id"
+                    >
+                      <v-icon :icon="type.icon" size="26" />
+                      <span class="max-w-full truncate text-[10px] font-semibold tracking-tight sm:text-xs">{{ type.shortLabel }}</span>
+                      <span class="text-[9px] leading-none opacity-70">{{ productTypeCounts[type.id] || 0 }} {{ productTypeCounts[type.id] === 1 ? 'disponível' : 'disponíveis' }}</span>
+                    </button>
+                  </template>
+                </v-tooltip>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center gap-2">
+                <v-tooltip text="Mostrar todos os produtos" location="top">
+                  <template #activator="{ props }">
+                    <button
+                      v-bind="props"
+                      type="button"
+                      class="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors"
+                      :class="selectedType === 'todos' && selectedPlatform === 'Todos'
+                        ? (isDark ? 'bg-blue-950/60 text-blue-200' : 'bg-blue-50 text-blue-800')
+                        : (isDark ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-600 hover:bg-slate-200')"
+                      :aria-pressed="selectedType === 'todos' && selectedPlatform === 'Todos'"
+                      @click="selectedType = 'todos'; selectedPlatform = 'Todos'"
+                    >
+                      <v-icon icon="mdi-view-grid-outline" size="18" />
+                      <span>Todos</span>
+                    </button>
+                  </template>
+                </v-tooltip>
+                <v-text-field
+                  v-model="searchQuery"
+                  class="min-w-[200px] flex-1"
+                  :aria-label="content.site.catalog.searchLabel"
+                  :label="content.site.catalog.searchLabel"
+                  prepend-inner-icon="mdi-magnify"
+                  variant="outlined"
+                  density="comfortable"
+                  hide-details
+                />
+                <v-tooltip
+                  v-for="platform in content.site.catalog.platformFilters"
+                  :key="platform.value"
+                  :text="platform.tooltip"
+                  location="top"
+                >
+                  <template #activator="{ props }">
+                    <button
+                      v-bind="props"
+                      type="button"
+                      class="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-lg border px-3 text-sm font-semibold transition-colors"
+                      :class="selectedPlatform === platform.value
+                        ? (isDark ? 'border-blue-400 bg-blue-950/60 text-blue-200' : 'border-blue-600 bg-blue-50 text-blue-800')
+                        : (isDark ? 'border-slate-800 text-slate-300 hover:border-blue-700' : 'border-slate-200 text-slate-700 hover:border-blue-300')"
+                      :aria-label="platform.tooltip"
+                      :aria-pressed="selectedPlatform === platform.value"
+                      @click="selectedPlatform = platform.value"
+                    >
+                      <v-icon :icon="platform.icon" size="18" />
+                      <span>{{ platform.label }}</span>
+                    </button>
+                  </template>
+                </v-tooltip>
               </div>
 
               <p class="mt-6 text-sm text-slate-500 dark:text-slate-400" aria-live="polite">
                 {{ content.site.catalog.results.replace('{count}', visibleProducts.length) }}
               </p>
-              <div v-if="visibleProducts.length" class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                <v-card
+              <div v-if="visibleProducts.length" class="mt-5 space-y-3">
+                <article
                   v-for="product in visibleProducts"
                   :key="product.id"
-                  class="flex h-full flex-col !overflow-hidden !rounded-2xl !border !border-slate-200 !bg-white dark:!border-slate-800 dark:!bg-slate-950"
-                  elevation="0"
+                  class="overflow-hidden rounded-2xl border"
+                  :class="isDark ? 'border-slate-800 bg-slate-950' : 'border-slate-200 bg-white'"
                 >
-                  <div class="flex h-40 items-center justify-center bg-gradient-to-br from-blue-50 to-cyan-100 dark:from-blue-950 dark:to-slate-900">
-                    <img
-                      v-if="product.image"
-                      class="h-full w-full object-cover"
-                      :src="assetUrl(product.image)"
-                      :alt="product.name"
-                      loading="lazy"
+                  <h3 :id="`product-heading-${product.id}`">
+                    <button
+                      type="button"
+                      class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6"
+                      :aria-expanded="openProductId === product.id"
+                      :aria-controls="`product-details-${product.id}`"
+                      @click="toggleProduct(product.id)"
                     >
-                    <span v-else class="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-blue-600 shadow-md dark:bg-slate-800 dark:text-blue-300">
-                      <v-icon :icon="product.icon || 'mdi-cube-outline'" size="34" />
-                    </span>
-                  </div>
-                  <div class="flex flex-1 flex-col p-5">
-                    <div class="flex items-center justify-between gap-3">
-                      <v-chip size="small" color="primary" variant="tonal">{{ product.platform }}</v-chip>
-                      <span class="text-xs text-slate-500 dark:text-slate-400">{{ product.category }}</span>
-                    </div>
-                    <h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">{{ product.name }}</h3>
-                    <p class="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-400">{{ product.description }}</p>
-                    <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
-                      <span class="font-bold text-slate-900 dark:text-white">{{ formatPrice(product) }}</span>
-                      <v-btn
-                        color="primary"
-                        variant="tonal"
-                        rounded="lg"
-                        append-icon="mdi-arrow-right"
-                        :href="product.purchaseUrl || content.site.contact.href"
+                      <span class="min-w-0">
+                        <span class="flex flex-wrap items-center gap-2">
+                          <span class="text-lg font-bold text-slate-900 dark:text-white">{{ product.name }}</span>
+                          <v-chip size="small" color="primary" variant="tonal">{{ getProductTypeLabel(product.type) }}</v-chip>
+                        </span>
+                        <span class="mt-1 block text-sm text-slate-500 dark:text-slate-400">{{ product.platform }} · {{ product.category }}</span>
+                      </span>
+                      <v-icon
+                        class="shrink-0 text-slate-500 dark:text-slate-400"
+                        :icon="openProductId === product.id ? 'mdi-chevron-up' : 'mdi-chevron-down'"
+                        size="24"
+                      />
+                    </button>
+                  </h3>
+                  <div
+                    v-show="openProductId === product.id"
+                    :id="`product-details-${product.id}`"
+                    class="border-t border-slate-100 dark:border-slate-800"
+                    role="region"
+                    :aria-labelledby="`product-heading-${product.id}`"
+                  >
+                    <div class="grid gap-6 p-5 sm:p-6 md:grid-cols-[minmax(0,0.9fr)_1.1fr]">
+                      <div
+                        class="flex aspect-video items-center justify-center overflow-hidden rounded-xl"
+                        :class="isDark ? 'bg-slate-900 text-slate-500' : 'bg-slate-100 text-slate-400'"
                       >
-                        {{ content.site.ui.productCta }}
-                      </v-btn>
+                        <iframe
+                          v-if="product.videoUrl"
+                          class="h-full w-full"
+                          :src="product.videoUrl"
+                          :title="`Vídeo: ${product.name}`"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          allowfullscreen
+                        />
+                        <img
+                          v-else-if="product.image"
+                          class="h-full w-full object-cover"
+                          :src="assetUrl(product.image)"
+                          :alt="product.name"
+                          loading="lazy"
+                        >
+                        <div v-else class="flex flex-col items-center gap-2 text-center">
+                          <v-icon icon="mdi-play-circle-outline" size="44" />
+                          <span class="text-sm font-medium">Espaço para vídeo</span>
+                        </div>
+                      </div>
+                      <div class="flex flex-col">
+                        <p class="text-sm font-semibold text-blue-700 dark:text-blue-300">{{ product.category }} · {{ product.platform }}</p>
+                        <p class="mt-3 leading-7 text-slate-600 dark:text-slate-300">{{ product.description }}</p>
+                        <div class="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5 dark:border-slate-800">
+                          <span class="text-lg font-bold text-slate-900 dark:text-white">{{ formatPrice(product) }}</span>
+                          <v-btn
+                            color="primary"
+                            variant="flat"
+                            rounded="lg"
+                            append-icon="mdi-arrow-right"
+                            :href="product.purchaseUrl || content.site.contact.href"
+                          >
+                            {{ content.site.ui.productCta }}
+                          </v-btn>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </v-card>
+                </article>
               </div>
               <div v-else class="mt-5 rounded-2xl border border-dashed border-slate-300 p-10 text-center dark:border-slate-700">
                 <v-icon class="text-slate-400" icon="mdi-text-search" size="36" />
@@ -522,16 +611,30 @@ watch(isDark, (dark) => {
                 <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">{{ content.site.contact.title }}</h2>
                 <p class="mt-4 max-w-2xl leading-7 text-blue-100">{{ content.site.contact.description }}</p>
               </div>
-              <v-btn
-                class="!bg-white !text-blue-800"
-                variant="flat"
-                size="large"
-                rounded="lg"
-                append-icon="mdi-arrow-right"
-                :href="content.site.contact.href"
-              >
-                {{ content.site.contact.ctaLabel }}
-              </v-btn>
+              <div class="flex flex-wrap gap-3 md:justify-end">
+                <v-btn
+                  class="!bg-white !text-blue-800"
+                  variant="flat"
+                  size="large"
+                  rounded="lg"
+                  prepend-icon="mdi-email-outline"
+                  :href="content.site.contact.href"
+                >
+                  {{ content.site.contact.ctaLabel }}
+                </v-btn>
+                <v-btn
+                  class="!bg-[#25D366] !text-white"
+                  variant="flat"
+                  size="large"
+                  rounded="lg"
+                  prepend-icon="mdi-whatsapp"
+                  :href="content.site.contact.whatsapp.href"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ content.site.contact.whatsapp.label }}
+                </v-btn>
+              </div>
             </div>
           </div>
         </section>
@@ -544,10 +647,21 @@ watch(isDark, (dark) => {
               <a class="font-bold text-slate-900 dark:text-white" href="#inicio">{{ content.site.brand }}</a>
               <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ content.site.footer }}</p>
             </div>
-            <a class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-blue-700 dark:text-slate-300 dark:hover:text-blue-300" :href="content.site.contact.href">
-              <v-icon icon="mdi-email-outline" size="18" />
-              {{ content.site.contact.email }}
-            </a>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-blue-700 dark:text-slate-300 dark:hover:text-blue-300" :href="content.site.contact.href">
+                <v-icon icon="mdi-email-outline" size="18" />
+                {{ content.site.contact.email }}
+              </a>
+              <a
+                class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-green-700 dark:text-slate-300 dark:hover:text-green-400"
+                :href="content.site.contact.whatsapp.href"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <v-icon icon="mdi-whatsapp" size="18" />
+                {{ content.site.contact.whatsapp.number }}
+              </a>
+            </div>
           </div>
         </v-container>
       </footer>

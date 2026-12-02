@@ -1,6 +1,6 @@
 {
   "site": {
-    "brand": "Nexo Digital",
+    "brand": "CColonezzi",
     "navigation": [
       { "label": "Início", "href": "#inicio" },
       { "label": "Sobre", "href": "#sobre" },
@@ -153,19 +153,30 @@
     },
     "catalog": {
       "eyebrow": "Catálogo",
-      "listTitle": "Lista de itens",
       "title": "Explore as opções disponíveis",
-      "description": "Pesquise por nome ou categoria e filtre os resultados pela plataforma.",
+      "description": "Escolha um segmento, filtre por sistema operacional ou pesquise pelo nome.",
+      "types": [
+        { "id": "documentos-projetos", "label": "Documento e projetos", "shortLabel": "Projetos", "icon": "mdi-file-document-multiple-outline" },
+        { "id": "engenharia-arquitetura-3d", "label": "Engenharia, arquitetura e 3D", "shortLabel": "Engenharia", "icon": "mdi-cube-outline" },
+        { "id": "topografia-geoprocessamento", "label": "Topografia e geoprocessamento", "shortLabel": "Topografia", "icon": "mdi-map-marker-multiple" },
+        { "id": "eletrica-mep", "label": "Elétrica e MEP", "shortLabel": "Elétrica", "icon": "mdi-lightning-bolt-outline" },
+        { "id": "engenharia-mecanica-manufatura", "label": "Engenharia mecânica e manufatura", "shortLabel": "Mecânica", "icon": "mdi-cog-outline" },
+        { "id": "design-grafico-renderizacao", "label": "Design gráfico e renderização", "shortLabel": "Design", "icon": "mdi-palette-outline" },
+        { "id": "edicao-video-animacao", "label": "Edição de vídeo e animação", "shortLabel": "Vídeo", "icon": "mdi-movie-open-outline" },
+        { "id": "audio-producao-musical", "label": "Áudio e produção musical", "shortLabel": "Música", "icon": "mdi-music-note" }
+      ],
+      "platformFilters": [
+        { "value": "macOS", "label": "Mac", "icon": "mdi-apple", "tooltip": "Filtrar produtos para Mac" },
+        { "value": "Windows", "label": "Windows", "icon": "mdi-microsoft-windows", "tooltip": "Filtrar produtos para Windows" }
+      ],
       "searchLabel": "Buscar item",
-      "platformLabel": "Plataforma",
       "results": "{count} itens encontrados",
       "emptyStateTitle": "Nenhum item encontrado",
-      "emptyState": "Tente outro termo ou plataforma."
+      "emptyState": "Nenhum item corresponde aos filtros atuais. Escolha outra categoria, plataforma ou termo de busca."
     },
     "ui": {
       "catalogButton": "Ver catálogo",
       "aboutLink": "Saiba como funciona",
-      "productListLink": "Ver cartões de produtos",
       "productCta": "Saiba mais",
       "ratingLabel": "Avaliação demonstrativa de cinco estrelas"
     },
@@ -175,7 +186,12 @@
       "description": "Entre em contato para tirar dúvidas, confirmar informações e conhecer os próximos passos.",
       "ctaLabel": "Enviar e-mail",
       "email": "contato@example.com",
-      "href": "mailto:contato@example.com"
+      "href": "mailto:contato@example.com",
+      "whatsapp": {
+        "label": "Falar pelo WhatsApp",
+        "number": "+55 (18) 99102-8364",
+        "href": "https://wa.me/5518991028364"
+      }
     },
     "footer": "Conteúdo demonstrativo para personalização."
   },
@@ -183,12 +199,14 @@
     {
       "id": "suite-escritorio",
       "name": "Suite de Escritório",
+      "type": "documentos-projetos",
       "platform": "Windows",
       "category": "Produtividade",
       "description": "Ferramentas para documentos, planilhas e apresentações.",
       "price": 35,
       "currency": "BRL",
       "image": "",
+      "videoUrl": "",
       "icon": "mdi-file-document-multiple-outline",
       "purchaseUrl": "",
       "active": true,
@@ -197,12 +215,14 @@
     {
       "id": "editor-imagens",
       "name": "Editor de Imagens",
+      "type": "design-grafico-renderizacao",
       "platform": "Windows",
       "category": "Design",
       "description": "Recursos de edição e organização para projetos visuais.",
       "price": 35,
       "currency": "BRL",
       "image": "",
+      "videoUrl": "",
       "icon": "mdi-image-edit-outline",
       "purchaseUrl": "",
       "active": true,
@@ -211,12 +231,14 @@
     {
       "id": "modelagem-3d",
       "name": "Modelagem 3D",
+      "type": "engenharia-arquitetura-3d",
       "platform": "Windows",
       "category": "Engenharia",
       "description": "Uma opção demonstrativa para fluxos de modelagem e projeto.",
       "price": 49,
       "currency": "BRL",
       "image": "",
+      "videoUrl": "",
       "icon": "mdi-cube-scan",
       "purchaseUrl": "",
       "active": true,
@@ -225,12 +247,14 @@
     {
       "id": "organizador-projetos",
       "name": "Organizador de Projetos",
+      "type": "documentos-projetos",
       "platform": "Web",
       "category": "Produtividade",
       "description": "Exemplo de recurso para planejar tarefas e acompanhar atividades.",
       "price": 29,
       "currency": "BRL",
       "image": "",
+      "videoUrl": "",
       "icon": "mdi-calendar-check-outline",
       "purchaseUrl": "",
       "active": true,
@@ -239,12 +263,14 @@
     {
       "id": "captura-estudio",
       "name": "Captura de Estúdio",
+      "type": "design-grafico-renderizacao",
       "platform": "macOS",
       "category": "Fotografia",
       "description": "Exemplo de ferramenta para organizar e revisar imagens.",
       "price": 39,
       "currency": "BRL",
       "image": "",
+      "videoUrl": "",
       "icon": "mdi-camera-outline",
       "purchaseUrl": "",
       "active": true,
@@ -253,12 +279,14 @@
     {
       "id": "visualizador-documentos",
       "name": "Visualizador de Documentos",
+      "type": "documentos-projetos",
       "platform": "Web",
       "category": "Utilitários",
       "description": "Acesse e consulte documentos em uma interface simplificada.",
       "price": 19,
       "currency": "BRL",
       "image": "",
+      "videoUrl": "",
       "icon": "mdi-file-eye-outline",
       "purchaseUrl": "",
       "active": true,
