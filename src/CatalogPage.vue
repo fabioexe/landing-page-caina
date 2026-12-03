@@ -14,7 +14,12 @@ const searchQuery = ref('')
 const activeProducts = computed(() =>
   products
     .filter((product) => product.active)
-    .sort((left, right) => (left.sortOrder ?? 0) - (right.sortOrder ?? 0)),
+    .sort((left, right) =>
+      left.name.localeCompare(right.name, 'pt-BR', {
+        numeric: true,
+        sensitivity: 'base',
+      }),
+    ),
 )
 
 const productTypeCounts = computed(() =>

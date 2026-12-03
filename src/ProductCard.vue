@@ -50,7 +50,7 @@ function formatPrice() {
     <h3 class="product-card-clamp mt-1 min-h-10 text-sm font-bold leading-5 text-slate-900 dark:text-neutral-100" :title="product.name">
       {{ product.name }}
     </h3>
-    <div class="mt-2 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg bg-slate-100 dark:bg-neutral-900">
+    <div class="mt-2 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg bg-white">
       <img
         v-if="!imageFailed"
         class="h-full w-full object-contain"
