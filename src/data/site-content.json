@@ -42,7 +42,7 @@
       "title": "Uma experiência simples para encontrar o que você procura",
       "paragraphs": [
         "Este espaço reúne informações sobre produtos e recursos digitais em uma navegação direta e fácil de consultar.",
-        "Cada item pode apresentar detalhes, categoria e plataforma. Os dados desta página são exemplos e podem ser substituídos no arquivo JSON do projeto."
+        "Cada item apresenta detalhes, categoria, plataforma e preço. Os produtos ficam organizados em um arquivo JSON separado."
       ],
       "features": [
         {
@@ -189,108 +189,10 @@
       "href": "mailto:contato@example.com",
       "whatsapp": {
         "label": "Falar pelo WhatsApp",
-        "number": "+55 (18) 99102-8364",
-        "href": "https://wa.me/5518991028364"
+        "number": "+55 (11) 99439-2982",
+        "href": "https://wa.me/5511994392982"
       }
     },
     "footer": "Conteúdo demonstrativo para personalização."
-  },
-  "products": [
-    {
-      "id": "suite-escritorio",
-      "name": "Suite de Escritório",
-      "type": "documentos-projetos",
-      "platform": "Windows",
-      "category": "Produtividade",
-      "description": "Ferramentas para documentos, planilhas e apresentações.",
-      "price": 35,
-      "currency": "BRL",
-      "image": "",
-      "videoUrl": "",
-      "icon": "mdi-file-document-multiple-outline",
-      "purchaseUrl": "",
-      "active": true,
-      "sortOrder": 1
-    },
-    {
-      "id": "editor-imagens",
-      "name": "Editor de Imagens",
-      "type": "design-grafico-renderizacao",
-      "platform": "Windows",
-      "category": "Design",
-      "description": "Recursos de edição e organização para projetos visuais.",
-      "price": 35,
-      "currency": "BRL",
-      "image": "",
-      "videoUrl": "",
-      "icon": "mdi-image-edit-outline",
-      "purchaseUrl": "",
-      "active": true,
-      "sortOrder": 2
-    },
-    {
-      "id": "modelagem-3d",
-      "name": "Modelagem 3D",
-      "type": "engenharia-arquitetura-3d",
-      "platform": "Windows",
-      "category": "Engenharia",
-      "description": "Uma opção demonstrativa para fluxos de modelagem e projeto.",
-      "price": 49,
-      "currency": "BRL",
-      "image": "",
-      "videoUrl": "",
-      "icon": "mdi-cube-scan",
-      "purchaseUrl": "",
-      "active": true,
-      "sortOrder": 3
-    },
-    {
-      "id": "organizador-projetos",
-      "name": "Organizador de Projetos",
-      "type": "documentos-projetos",
-      "platform": "Web",
-      "category": "Produtividade",
-      "description": "Exemplo de recurso para planejar tarefas e acompanhar atividades.",
-      "price": 29,
-      "currency": "BRL",
-      "image": "",
-      "videoUrl": "",
-      "icon": "mdi-calendar-check-outline",
-      "purchaseUrl": "",
-      "active": true,
-      "sortOrder": 4
-    },
-    {
-      "id": "captura-estudio",
-      "name": "Captura de Estúdio",
-      "type": "design-grafico-renderizacao",
-      "platform": "macOS",
-      "category": "Fotografia",
-      "description": "Exemplo de ferramenta para organizar e revisar imagens.",
-      "price": 39,
-      "currency": "BRL",
-      "image": "",
-      "videoUrl": "",
-      "icon": "mdi-camera-outline",
-      "purchaseUrl": "",
-      "active": true,
-      "sortOrder": 5
-    },
-    {
-      "id": "visualizador-documentos",
-      "name": "Visualizador de Documentos",
-      "type": "documentos-projetos",
-      "platform": "Web",
-      "category": "Utilitários",
-      "description": "Acesse e consulte documentos em uma interface simplificada.",
-      "price": 19,
-      "currency": "BRL",
-      "image": "",
-      "videoUrl": "",
-      "icon": "mdi-file-eye-outline",
-      "purchaseUrl": "",
-      "active": true,
-      "sortOrder": 6
-    }
-  ]
+  }
 }

@@ -1,8 +1,9 @@
 # Nexo Digital — landing page
 
 Landing page construída com Vue 3 (Composition API), Vuetify, Tailwind CSS e Vite.
-Os textos, requisitos, depoimentos demonstrativos e produtos ficam em
-`src/data/site-content.json`.
+Os textos, requisitos e depoimentos demonstrativos ficam em
+`src/data/site-content.json`. O catálogo de produtos fica em
+`src/data/products.json`.
 
 ## Desenvolvimento
 
@@ -13,11 +14,11 @@ npm run dev
 
 ## Conteúdo
 
-Edite `src/data/site-content.json` para adicionar, alterar ou remover informações.
-Cada produto tem um `id` único, plataforma, categoria, preço, descrição e um campo
+Edite `src/data/site-content.json` para alterar os textos e informações das seções.
+Edite `src/data/products.json` para adicionar, alterar ou remover produtos. Cada
+produto tem um `id` único, plataforma, categoria, preço, descrição e um campo
 `active`; defina `active` como `false` para ocultá-lo sem apagar os dados.
-`sortOrder` controla a ordem de exibição. Os textos das seções ficam agrupados
-em `site` no mesmo JSON.
+`sortOrder` controla a ordem de exibição.
 As imagens podem ser colocadas em `public/` e referenciadas no campo `image` com
 caminho relativo, por exemplo `images/produto.webp`.
 
@@ -36,5 +37,5 @@ GitHub Pages. Em **Settings → Pages**, selecione **GitHub Actions** como fonte
 de publicação. O caminho-base do Vite é configurado para o nome deste repositório
 durante o workflow.
 
-Os depoimentos e dados de catálogo atuais são apenas exemplos; substitua-os por
-informações reais e autorizadas antes de usar em produção.
+Os depoimentos atuais são demonstrativos; substitua-os por relatos reais e
+autorizados antes de usar em produção.

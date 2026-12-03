@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useTheme } from 'vuetify'
 import content from './data/site-content.json'
+import products from './data/products.json'
 
 const theme = useTheme()
 const isDark = computed(() => theme.global.current.value.dark)
@@ -12,7 +13,7 @@ const searchQuery = ref('')
 const openProductId = ref(null)
 
 const activeProducts = computed(() =>
-  content.products
+  products
     .filter((product) => product.active)
     .sort((left, right) => (left.sortOrder ?? 0) - (right.sortOrder ?? 0)),
 )
