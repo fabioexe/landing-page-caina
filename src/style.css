@@ -28,6 +28,29 @@ body {
   @apply mt-3 text-3xl font-black tracking-tight text-slate-950 dark:text-white sm:text-4xl;
 }
 
+.whatsapp-float-button--reminding {
+  animation: whatsapp-gentle-reminder 650ms ease-in-out;
+}
+
+@keyframes whatsapp-gentle-reminder {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+
+  25% {
+    transform: translateX(-2px) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateX(2px) rotate(2deg);
+  }
+
+  75% {
+    transform: translateX(-1px) rotate(-1deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

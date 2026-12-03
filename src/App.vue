@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useTheme } from 'vuetify'
 import content from './data/site-content.json'
 import products from './data/products.json'
@@ -11,6 +11,12 @@ const selectedType = ref('todos')
 const selectedPlatform = ref('Todos')
 const searchQuery = ref('')
 const openProductId = ref(null)
+const whatsappReminderActive = ref(false)
+const whatsappSoundEnabled = ref(true)
+const whatsappReminderInterval = 10 * 1000
+let whatsappReminderTimer
+let whatsappReminderResetTimer
+let whatsappAudioContext
 
 const activeProducts = computed(() =>
   products
@@ -77,9 +83,120 @@ function assetUrl(path) {
   return new URL(path, new URL(import.meta.env.BASE_URL, window.location.origin)).toString()
 }
 
+function removeWhatsappAudioUnlockListeners() {
+  document.removeEventListener('pointerdown', unlockWhatsappAudio)
+  document.removeEventListener('keydown', unlockWhatsappAudio)
+}
+
+function unlockWhatsappAudio() {
+  if (!whatsappSoundEnabled.value) {
+    return
+  }
+
+  if (!window.AudioContext) {
+    whatsappSoundEnabled.value = false
+    removeWhatsappAudioUnlockListeners()
+    console.warn('Este navegador não oferece suporte ao aviso sonoro.')
+    return
+  }
+
+  try {
+    whatsappAudioContext ??= new window.AudioContext()
+  } catch (error) {
+    whatsappSoundEnabled.value = false
+    removeWhatsappAudioUnlockListeners()
+    console.warn('Não foi possível iniciar o aviso sonoro do WhatsApp.', error)
+    return
+  }
+
+  if (whatsappAudioContext.state === 'running') {
+    removeWhatsappAudioUnlockListeners()
+    return
+  }
+
+  void whatsappAudioContext.resume().then(() => {
+    if (whatsappAudioContext.state === 'running') {
+      removeWhatsappAudioUnlockListeners()
+    }
+  }).catch((error) => {
+    console.warn('Não foi possível habilitar o aviso sonoro do WhatsApp.', error)
+  })
+}
+
+function playWhatsappChime() {
+  if (
+    !whatsappSoundEnabled.value ||
+    !whatsappAudioContext ||
+    whatsappAudioContext.state !== 'running'
+  ) {
+    return
+  }
+
+  const now = whatsappAudioContext.currentTime
+  const partials = [
+    { frequency: 880, volume: 0.07 },
+    { frequency: 1320, volume: 0.035 },
+    { frequency: 1760, volume: 0.022 },
+    { frequency: 2240, volume: 0.014 },
+    { frequency: 2860, volume: 0.008 },
+  ]
+
+  partials.forEach(({ frequency, volume: peakVolume }) => {
+    const oscillator = whatsappAudioContext.createOscillator()
+    const volume = whatsappAudioContext.createGain()
+
+    oscillator.type = 'sine'
+    oscillator.frequency.setValueAtTime(frequency, now)
+    volume.gain.setValueAtTime(0.0001, now)
+    volume.gain.exponentialRampToValueAtTime(peakVolume, now + 0.008)
+    volume.gain.exponentialRampToValueAtTime(0.0001, now + 2)
+    oscillator.connect(volume)
+    volume.connect(whatsappAudioContext.destination)
+    oscillator.start(now)
+    oscillator.stop(now + 2.01)
+  })
+}
+
+function notifyWhatsapp() {
+  if (document.visibilityState !== 'visible') {
+    return
+  }
+
+  whatsappReminderActive.value = true
+  window.clearTimeout(whatsappReminderResetTimer)
+  whatsappReminderResetTimer = window.setTimeout(() => {
+    whatsappReminderActive.value = false
+  }, 700)
+  playWhatsappChime()
+}
+
+function toggleWhatsappSound() {
+  whatsappSoundEnabled.value = !whatsappSoundEnabled.value
+
+  if (whatsappSoundEnabled.value) {
+    unlockWhatsappAudio()
+  }
+}
+
 onMounted(() => {
   if (window.localStorage.getItem('site-theme') === 'dark') {
     theme.change('dark')
+  }
+
+  document.addEventListener('pointerdown', unlockWhatsappAudio)
+  document.addEventListener('keydown', unlockWhatsappAudio)
+  whatsappReminderTimer = window.setInterval(notifyWhatsapp, whatsappReminderInterval)
+})
+
+onBeforeUnmount(() => {
+  window.clearInterval(whatsappReminderTimer)
+  window.clearTimeout(whatsappReminderResetTimer)
+  removeWhatsappAudioUnlockListeners()
+
+  if (whatsappAudioContext && whatsappAudioContext.state !== 'closed') {
+    void whatsappAudioContext.close().catch((error) => {
+      console.warn('Não foi possível encerrar o áudio do WhatsApp.', error)
+    })
   }
 })
 
@@ -666,6 +783,30 @@ watch(isDark, (dark) => {
           </div>
         </v-container>
       </footer>
+
+      <div class="fixed bottom-6 right-6 z-40 flex items-end gap-2">
+        <button
+          type="button"
+          class="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-md transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          :aria-label="whatsappSoundEnabled ? 'Desativar aviso sonoro do WhatsApp' : 'Ativar aviso sonoro do WhatsApp'"
+          :aria-pressed="whatsappSoundEnabled"
+          :title="whatsappSoundEnabled ? 'Desativar aviso sonoro' : 'Ativar aviso sonoro'"
+          @click="toggleWhatsappSound"
+        >
+          <v-icon :icon="whatsappSoundEnabled ? 'mdi-volume-high' : 'mdi-volume-off'" size="16" />
+        </button>
+        <a
+          class="whatsapp-float-button inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:bg-[#20bd5a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700"
+          :class="{ 'whatsapp-float-button--reminding': whatsappReminderActive }"
+          :href="content.site.contact.whatsapp.href"
+          :aria-label="`Falar pelo WhatsApp: ${content.site.contact.whatsapp.number}`"
+          title="Falar pelo WhatsApp"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <v-icon icon="mdi-whatsapp" size="32" />
+        </a>
+      </div>
     </div>
   </v-app>
 </template>
