@@ -1,4 +1,4 @@
-# Nexo Digital — landing page
+# CCRodrigues Informática — landing page
 
 Landing page construída com Vue 3 (Composition API), Vuetify, Tailwind CSS e Vite.
 Os textos e depoimentos demonstrativos ficam em
@@ -19,8 +19,11 @@ Edite `src/data/products.json` para adicionar, alterar ou remover produtos. Cada
 produto tem um `id` único, plataforma, categoria, preço, descrição e um campo
 `active`; defina `active` como `false` para ocultá-lo sem apagar os dados.
 `sortOrder` controla a ordem de exibição.
-As imagens podem ser colocadas em `public/` e referenciadas no campo `image` com
-caminho relativo, por exemplo `images/produto.webp`.
+Para usar imagens nos cartões, coloque arquivos PNG em `public/images/` com o
+`id` do produto como nome (por exemplo, `public/images/abbyy-finereader-16-corporate-windows.png`).
+Quando `image` estiver vazio, o site usa automaticamente `images/<id>.png`.
+Para usar outro formato ou caminho, informe-o no campo `image`, relativo a
+`public/`, por exemplo `images/produto.webp`.
 
 O arquivo JSON é empacotado no build. Alterações no conteúdo publicado exigem
 uma nova publicação do site.

@@ -1,6 +1,6 @@
 {
   "site": {
-    "brand": "CColonezzi Informática",
+    "brand": "CCRodrigues Informática",
     "navigation": [
       { "label": "Início", "href": "#inicio" },
       { "label": "Sobre", "href": "#sobre" },
@@ -183,8 +183,8 @@
       "title": "Quer saber mais sobre algum item?",
       "description": "Entre em contato para tirar dúvidas, confirmar informações e conhecer os próximos passos.",
       "ctaLabel": "Enviar e-mail",
-      "email": "contato@example.com",
-      "href": "mailto:contato@example.com",
+      "email": "ccrodriguesinformatica@gmail.com",
+      "href": "mailto:ccrodriguesinformatica@gmail.com",
       "whatsapp": {
         "label": "Falar pelo WhatsApp",
         "number": "+55 (11) 99439-2982",

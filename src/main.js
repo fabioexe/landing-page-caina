@@ -20,11 +20,11 @@ const vuetify = createVuetify({
       dark: {
         dark: true,
         colors: {
-          primary: '#60a5fa',
-          secondary: '#cbd5e1',
+          primary: '#d1d5db',
+          secondary: '#e5e7eb',
           success: '#34d399',
-          background: '#020617',
-          surface: '#0f172a',
+          background: '#050505',
+          surface: '#171717',
         },
       },
     },

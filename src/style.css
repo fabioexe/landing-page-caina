@@ -21,11 +21,11 @@ body {
 }
 
 .section-eyebrow {
-  @apply text-sm font-bold uppercase tracking-[0.16em] text-blue-700 dark:text-blue-400;
+  @apply text-sm font-bold uppercase tracking-[0.16em] text-blue-700 dark:text-neutral-300;
 }
 
 .section-title {
-  @apply mt-3 text-3xl font-black tracking-tight text-slate-950 dark:text-slate-100 sm:text-4xl;
+  @apply mt-3 text-3xl font-black tracking-tight text-slate-950 dark:text-neutral-100 sm:text-4xl;
 }
 
 .product-card-clamp {
