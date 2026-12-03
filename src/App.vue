@@ -1,8 +1,10 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useTheme } from 'vuetify'
 import content from './data/site-content.json'
 import products from './data/products.json'
+import CatalogPage from './CatalogPage.vue'
+import ProductCard from './ProductCard.vue'
 
 const theme = useTheme()
 const isDark = computed(() => theme.global.current.value.dark)
@@ -10,10 +12,10 @@ const menuOpen = ref(false)
 const selectedType = ref('todos')
 const selectedPlatform = ref('Todos')
 const searchQuery = ref('')
-const openProductId = ref(null)
+const isCatalogPage = ref(window.location.hash === '#catalogo')
 const whatsappReminderActive = ref(false)
 const whatsappSoundEnabled = ref(true)
-const whatsappReminderInterval = 10 * 1000
+const whatsappReminderInterval = 60 * 1000
 let whatsappReminderTimer
 let whatsappReminderResetTimer
 let whatsappAudioContext
@@ -58,29 +60,32 @@ const visibleProducts = computed(() => {
   })
 })
 
-watch(visibleProducts, (products) => {
-  if (openProductId.value && !products.some((product) => product.id === openProductId.value)) {
-    openProductId.value = null
-  }
-})
-
-function toggleProduct(productId) {
-  openProductId.value = openProductId.value === productId ? null : productId
-}
-
 function toggleTheme() {
   theme.change(isDark.value ? 'light' : 'dark')
 }
 
-function formatPrice(product) {
-  return new Intl.NumberFormat('pt-BR', {
-    style: 'currency',
-    currency: product.currency,
-  }).format(product.price)
+function handleHashChange() {
+  const nextIsCatalogPage = window.location.hash === '#catalogo'
+
+  if (nextIsCatalogPage === isCatalogPage.value) {
+    return
+  }
+
+  isCatalogPage.value = nextIsCatalogPage
+  void nextTick(() => {
+    if (nextIsCatalogPage) {
+      window.scrollTo(0, 0)
+      return
+    }
+
+    const targetId = window.location.hash.slice(1)
+    document.getElementById(targetId)?.scrollIntoView()
+  })
 }
 
-function assetUrl(path) {
-  return new URL(path, new URL(import.meta.env.BASE_URL, window.location.origin)).toString()
+function getServiceWhatsappHref(serviceTitle) {
+  const message = encodeURIComponent(`Olá! Tenho interesse em ${serviceTitle}.`)
+  return `${content.site.contact.whatsapp.href}?text=${message}`
 }
 
 function removeWhatsappAudioUnlockListeners() {
@@ -179,8 +184,14 @@ function toggleWhatsappSound() {
 }
 
 onMounted(() => {
+  window.addEventListener('hashchange', handleHashChange)
+
   if (window.localStorage.getItem('site-theme') === 'dark') {
     theme.change('dark')
+  }
+
+  if (isCatalogPage.value) {
+    window.scrollTo(0, 0)
   }
 
   document.addEventListener('pointerdown', unlockWhatsappAudio)
@@ -189,6 +200,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  window.removeEventListener('hashchange', handleHashChange)
   window.clearInterval(whatsappReminderTimer)
   window.clearTimeout(whatsappReminderResetTimer)
   removeWhatsappAudioUnlockListeners()
@@ -217,7 +229,7 @@ watch(isDark, (dark) => {
             <span>{{ content.site.brand }}</span>
           </a>
 
-          <nav class="hidden items-center gap-7 md:flex" aria-label="Navegação principal">
+          <nav v-if="!isCatalogPage" class="hidden items-center gap-7 md:flex" aria-label="Navegação principal">
             <a
               v-for="item in content.site.navigation"
               :key="item.href"
@@ -227,6 +239,14 @@ watch(isDark, (dark) => {
               {{ item.label }}
             </a>
           </nav>
+          <a
+            v-else
+            class="hidden items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 md:flex"
+            href="#inicio"
+          >
+            <v-icon icon="mdi-arrow-left" size="18" />
+            Voltar ao início
+          </a>
 
           <div class="flex items-center gap-2">
             <v-btn
@@ -249,11 +269,12 @@ watch(isDark, (dark) => {
               <v-icon :icon="menuOpen ? 'mdi-close' : 'mdi-menu'" />
             </v-btn>
             <v-btn
+              v-if="!isCatalogPage"
               class="!hidden sm:!inline-flex"
               color="primary"
               variant="flat"
               rounded="lg"
-              href="#produtos"
+              href="#catalogo"
             >
               {{ content.site.ui.catalogButton }}
             </v-btn>
@@ -265,18 +286,29 @@ watch(isDark, (dark) => {
           class="border-t border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950 md:hidden"
           aria-label="Navegação móvel"
         >
+          <template v-if="!isCatalogPage">
+            <a
+              v-for="item in content.site.navigation"
+              :key="item.href"
+              class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-blue-50 dark:text-slate-200 dark:hover:bg-slate-900"
+              :href="item.href"
+              @click="menuOpen = false"
+            >
+              {{ item.label }}
+            </a>
+          </template>
           <a
-            v-for="item in content.site.navigation"
-            :key="item.href"
+            v-else
             class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-blue-50 dark:text-slate-200 dark:hover:bg-slate-900"
-            :href="item.href"
+            href="#inicio"
             @click="menuOpen = false"
           >
-            {{ item.label }}
+            Voltar ao início
           </a>
           <a
+            v-if="!isCatalogPage"
             class="mt-2 block rounded-lg bg-blue-600 px-3 py-2 text-center text-sm font-semibold text-white"
-            href="#produtos"
+            href="#catalogo"
             @click="menuOpen = false"
           >
             {{ content.site.ui.catalogButton }}
@@ -285,6 +317,8 @@ watch(isDark, (dark) => {
       </header>
 
       <main>
+        <CatalogPage v-if="isCatalogPage" />
+        <template v-else>
         <section id="inicio" class="relative scroll-mt-20 overflow-hidden">
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-cyan-50 dark:from-blue-950/50 dark:via-slate-950 dark:to-slate-950" />
           <div class="pointer-events-none absolute -right-36 -top-32 h-96 w-96 rounded-full bg-blue-300/20 blur-3xl dark:bg-blue-500/10" />
@@ -469,33 +503,53 @@ watch(isDark, (dark) => {
           </v-container>
         </section>
 
-        <section id="requisitos" class="scroll-mt-20 py-20 sm:py-24">
+        <section id="servicos" class="scroll-mt-20 py-20 sm:py-24">
           <v-container>
             <div class="mx-auto max-w-3xl text-center">
-              <p class="section-eyebrow">{{ content.site.requirements.eyebrow }}</p>
-              <h2 class="section-title">{{ content.site.requirements.title }}</h2>
-              <p class="mt-4 leading-7 text-slate-600 dark:text-slate-300">{{ content.site.requirements.description }}</p>
+              <p class="section-eyebrow">{{ content.site.services.eyebrow }}</p>
+              <h2 class="section-title">{{ content.site.services.title }}</h2>
+              <p class="mt-4 leading-7 text-slate-600 dark:text-slate-300">{{ content.site.services.description }}</p>
             </div>
             <div class="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-2">
-              <v-card
-                v-for="group in content.site.requirements.groups"
-                :key="group.title"
-                class="!rounded-2xl !border !border-slate-200 !bg-white !p-6 dark:!border-slate-800 dark:!bg-slate-900"
-                elevation="0"
+              <article
+                v-for="service in content.site.services.items"
+                :key="service.title"
+                class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
               >
-                <div class="flex items-center gap-3">
-                  <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-                    <v-icon :icon="group.icon" />
-                  </span>
-                  <h3 class="text-lg font-bold text-slate-900 dark:text-white">{{ group.title }}</h3>
+                <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                  <v-icon :icon="service.icon" />
+                </span>
+                <h3 class="mt-5 text-lg font-bold text-slate-900 dark:text-slate-100">{{ service.title }}</h3>
+                <p class="mt-3 flex-1 leading-7 text-slate-600 dark:text-slate-300">{{ service.description }}</p>
+                <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5 dark:border-slate-800">
+                  <span class="text-lg font-bold text-slate-900 dark:text-slate-100">{{ service.price }}</span>
+                  <v-btn
+                    color="success"
+                    variant="flat"
+                    rounded="lg"
+                    prepend-icon="mdi-whatsapp"
+                    :href="getServiceWhatsappHref(service.title)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {{ content.site.services.ctaLabel }}
+                  </v-btn>
                 </div>
-                <ul class="mt-6 space-y-4">
-                  <li v-for="item in group.items" :key="item.label" class="flex justify-between gap-4 border-b border-slate-100 pb-3 text-sm last:border-0 dark:border-slate-800">
-                    <span class="text-slate-500 dark:text-slate-400">{{ item.label }}</span>
-                    <span class="text-right font-medium text-slate-800 dark:text-slate-200">{{ item.value }}</span>
-                  </li>
-                </ul>
-              </v-card>
+              </article>
+            </div>
+            <div class="mx-auto mt-6 max-w-5xl rounded-2xl border border-blue-100 bg-blue-50 p-6 dark:border-blue-900/60 dark:bg-blue-950/30">
+              <h3 class="font-bold text-slate-900 dark:text-slate-100">{{ content.site.services.extraProgramsTitle }}</h3>
+              <p class="mt-2 leading-7 text-slate-600 dark:text-slate-300">{{ content.site.services.extraProgramsDescription }}</p>
+              <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-300">{{ content.site.services.licenseAndInstallation }}</p>
+              <a
+                class="mt-5 inline-flex items-center gap-2 font-semibold text-green-700 hover:text-green-800 dark:text-green-300 dark:hover:text-green-200"
+                :href="getServiceWhatsappHref(content.site.services.extraProgramsTitle)"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <v-icon icon="mdi-whatsapp" />
+                {{ content.site.services.ctaLabel }}
+              </a>
             </div>
           </v-container>
         </section>
@@ -543,6 +597,15 @@ watch(isDark, (dark) => {
                   <h2 class="section-title">{{ content.site.catalog.title }}</h2>
                   <p class="mt-4 max-w-2xl leading-7 text-slate-600 dark:text-slate-300">{{ content.site.catalog.description }}</p>
                 </div>
+                <v-btn
+                  color="primary"
+                  variant="flat"
+                  rounded="lg"
+                  append-icon="mdi-arrow-right"
+                  href="#catalogo"
+                >
+                  Ver catálogo completo
+                </v-btn>
               </div>
 
               <div class="mt-8">
@@ -631,86 +694,13 @@ watch(isDark, (dark) => {
               <p class="mt-6 text-sm text-slate-500 dark:text-slate-400" aria-live="polite">
                 {{ content.site.catalog.results.replace('{count}', visibleProducts.length) }}
               </p>
-              <div v-if="visibleProducts.length" class="mt-5 space-y-3">
-                <article
+              <div v-if="visibleProducts.length" class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
+                <ProductCard
                   v-for="product in visibleProducts"
                   :key="product.id"
-                  class="overflow-hidden rounded-2xl border"
-                  :class="isDark ? 'border-slate-800 bg-slate-950' : 'border-slate-200 bg-white'"
-                >
-                  <h3 :id="`product-heading-${product.id}`">
-                    <button
-                      type="button"
-                      class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6"
-                      :aria-expanded="openProductId === product.id"
-                      :aria-controls="`product-details-${product.id}`"
-                      @click="toggleProduct(product.id)"
-                    >
-                      <span class="min-w-0">
-                        <span class="flex flex-wrap items-center gap-2">
-                          <span class="text-lg font-bold text-slate-900 dark:text-white">{{ product.name }}</span>
-                          <v-chip size="small" color="primary" variant="tonal">{{ getProductTypeLabel(product.type) }}</v-chip>
-                        </span>
-                        <span class="mt-1 block text-sm text-slate-500 dark:text-slate-400">{{ product.platform }} · {{ product.category }}</span>
-                      </span>
-                      <v-icon
-                        class="shrink-0 text-slate-500 dark:text-slate-400"
-                        :icon="openProductId === product.id ? 'mdi-chevron-up' : 'mdi-chevron-down'"
-                        size="24"
-                      />
-                    </button>
-                  </h3>
-                  <div
-                    v-show="openProductId === product.id"
-                    :id="`product-details-${product.id}`"
-                    class="border-t border-slate-100 dark:border-slate-800"
-                    role="region"
-                    :aria-labelledby="`product-heading-${product.id}`"
-                  >
-                    <div class="grid gap-6 p-5 sm:p-6 md:grid-cols-[minmax(0,0.9fr)_1.1fr]">
-                      <div
-                        class="flex aspect-video items-center justify-center overflow-hidden rounded-xl"
-                        :class="isDark ? 'bg-slate-900 text-slate-500' : 'bg-slate-100 text-slate-400'"
-                      >
-                        <iframe
-                          v-if="product.videoUrl"
-                          class="h-full w-full"
-                          :src="product.videoUrl"
-                          :title="`Vídeo: ${product.name}`"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                          allowfullscreen
-                        />
-                        <img
-                          v-else-if="product.image"
-                          class="h-full w-full object-cover"
-                          :src="assetUrl(product.image)"
-                          :alt="product.name"
-                          loading="lazy"
-                        >
-                        <div v-else class="flex flex-col items-center gap-2 text-center">
-                          <v-icon icon="mdi-play-circle-outline" size="44" />
-                          <span class="text-sm font-medium">Espaço para vídeo</span>
-                        </div>
-                      </div>
-                      <div class="flex flex-col">
-                        <p class="text-sm font-semibold text-blue-700 dark:text-blue-300">{{ product.category }} · {{ product.platform }}</p>
-                        <p class="mt-3 leading-7 text-slate-600 dark:text-slate-300">{{ product.description }}</p>
-                        <div class="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5 dark:border-slate-800">
-                          <span class="text-lg font-bold text-slate-900 dark:text-white">{{ formatPrice(product) }}</span>
-                          <v-btn
-                            color="primary"
-                            variant="flat"
-                            rounded="lg"
-                            append-icon="mdi-arrow-right"
-                            :href="product.purchaseUrl || content.site.contact.href"
-                          >
-                            {{ content.site.ui.productCta }}
-                          </v-btn>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </article>
+                  :product="product"
+                  :contact-href="content.site.contact.href"
+                />
               </div>
               <div v-else class="mt-5 rounded-2xl border border-dashed border-slate-300 p-10 text-center dark:border-slate-700">
                 <v-icon class="text-slate-400" icon="mdi-text-search" size="36" />
@@ -756,6 +746,7 @@ watch(isDark, (dark) => {
             </div>
           </div>
         </section>
+        </template>
       </main>
 
       <footer class="border-t border-slate-200 bg-white py-8 dark:border-slate-800 dark:bg-slate-950">

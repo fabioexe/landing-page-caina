@@ -5,7 +5,7 @@
       { "label": "Início", "href": "#inicio" },
       { "label": "Sobre", "href": "#sobre" },
       { "label": "Como funciona", "href": "#como-funciona" },
-      { "label": "Requisitos", "href": "#requisitos" },
+      { "label": "Serviços", "href": "#servicos" },
       { "label": "Depoimentos", "href": "#depoimentos" },
       { "label": "Catálogo", "href": "#produtos" }
     ],
@@ -13,7 +13,7 @@
       "eyebrow": "Soluções digitais para o seu dia a dia",
       "title": "Encontre as ferramentas certas para seus projetos",
       "description": "Explore um catálogo organizado de recursos e soluções digitais. Consulte as informações e escolha o que combina com as suas necessidades.",
-      "primaryCta": { "label": "Explorar catálogo", "href": "#produtos" },
+      "primaryCta": { "label": "Explorar catálogo", "href": "#catalogo" },
       "secondaryCta": { "label": "Conhecer a proposta", "href": "#sobre" },
       "visual": {
         "title": "Visão geral",
@@ -80,7 +80,7 @@
         {
           "icon": "mdi-text-box-search-outline",
           "title": "Confira os detalhes",
-          "description": "Leia a descrição e os requisitos disponíveis para cada item."
+          "description": "Confira a descrição e as informações disponíveis para cada item."
         },
         {
           "icon": "mdi-email-fast-outline",
@@ -101,30 +101,28 @@
         }
       ]
     },
-    "requirements": {
-      "eyebrow": "Antes de escolher",
-      "title": "Requisitos e compatibilidade",
-      "description": "Exemplos de informações que podem ser mantidas por plataforma no arquivo JSON.",
-      "groups": [
+    "services": {
+      "eyebrow": "Suporte técnico",
+      "title": "Serviços de informática",
+      "description": "Conte com atendimento remoto para manutenção e atualização do Windows.",
+      "items": [
         {
-          "icon": "mdi-microsoft-windows",
-          "title": "Computador",
-          "items": [
-            { "label": "Sistema operacional", "value": "Versão recente" },
-            { "label": "Memória", "value": "8 GB ou mais" },
-            { "label": "Armazenamento", "value": "Espaço disponível recomendado" }
-          ]
+          "icon": "mdi-speedometer",
+          "title": "Limpeza e otimização",
+          "description": "Limpeza do Windows, reparo de arquivos danificados do sistema e otimização para deixá-lo mais leve e rápido.",
+          "price": "R$ 60,00"
         },
         {
-          "icon": "mdi-laptop",
-          "title": "Dispositivos Apple",
-          "items": [
-            { "label": "Sistema operacional", "value": "Versão compatível" },
-            { "label": "Memória", "value": "8 GB ou mais" },
-            { "label": "Compatibilidade", "value": "Confira os detalhes do item" }
-          ]
+          "icon": "mdi-microsoft-windows",
+          "title": "Atualização do Windows 10 para o Windows 11",
+          "description": "Atualização inclusive em máquinas que não atendem aos requisitos oficiais, mediante avaliação técnica. O processo é planejado para preservar arquivos e programas; recomendamos um backup preventivo.",
+          "price": "R$ 70,00"
         }
-      ]
+      ],
+      "extraProgramsTitle": "Não encontrou um programa na lista?",
+      "extraProgramsDescription": "Avise pelo WhatsApp e consulte a disponibilidade do programa que você procura.",
+      "licenseAndInstallation": "Os programas possuem licença oficial, são completos e vitalícios. A instalação é remota pelo AnyDesk; o pagamento é feito somente após a instalação ser concluída e o programa testado.",
+      "ctaLabel": "Falar pelo WhatsApp"
     },
     "testimonials": {
       "eyebrow": "Experiências",

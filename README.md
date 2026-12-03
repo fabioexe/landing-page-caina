@@ -1,7 +1,7 @@
 # Nexo Digital — landing page
 
 Landing page construída com Vue 3 (Composition API), Vuetify, Tailwind CSS e Vite.
-Os textos, requisitos e depoimentos demonstrativos ficam em
+Os textos e depoimentos demonstrativos ficam em
 `src/data/site-content.json`. O catálogo de produtos fica em
 `src/data/products.json`.
 
@@ -24,6 +24,8 @@ caminho relativo, por exemplo `images/produto.webp`.
 
 O arquivo JSON é empacotado no build. Alterações no conteúdo publicado exigem
 uma nova publicação do site.
+A página com o catálogo completo pode ser acessada pelo botão “Ver catálogo”
+ou pelo botão exibido na seção de catálogo da página inicial.
 
 ## Build e GitHub Pages
 
