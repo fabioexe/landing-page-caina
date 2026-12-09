@@ -87,7 +87,7 @@ function formatPrice() {
       isDark ? 'border-neutral-800 bg-neutral-950' : 'border-slate-200 bg-white',
       { 'product-card--highlighted': cardStyle },
     ]"
-    :style="cardStyle"
+    :style="[cardStyle, { '--product-card-surface': isDark ? '#0a0a0a' : '#ffffff' }]"
   >
     <div class="flex items-center justify-between gap-2">
       <span

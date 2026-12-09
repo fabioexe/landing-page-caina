@@ -36,19 +36,30 @@ body {
 }
 
 .product-card-description {
-  display: -webkit-box;
+  position: relative;
   max-height: 2rem;
   overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  transition: max-height 300ms ease;
+  transition: max-height 700ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.product-card-description::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding-left: 0.75rem;
+  background: linear-gradient(90deg, transparent, var(--product-card-surface) 40%);
+  content: "…";
+  transition: opacity 180ms ease;
 }
 
 .product-card:hover .product-card-description,
 .product-card:focus-within .product-card-description {
-  display: block;
-  max-height: 24rem;
-  -webkit-line-clamp: unset;
+  max-height: 12rem;
+}
+
+.product-card:hover .product-card-description::after,
+.product-card:focus-within .product-card-description::after {
+  opacity: 0;
 }
 
 .product-card:hover,
