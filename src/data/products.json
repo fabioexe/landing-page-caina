@@ -61,7 +61,8 @@
     "icon": "mdi-file-document-multiple-outline",
     "purchaseUrl": "",
     "active": true,
-    "sortOrder": 4
+    "sortOrder": 4,
+    "tags": ["popular"]
   },
   {
     "id": "pdf-xchange-editor-plus-windows",
@@ -141,7 +142,10 @@
     "icon": "mdi-cube-outline",
     "purchaseUrl": "",
     "active": true,
-    "sortOrder": 156
+    "sortOrder": 156,
+    "tags": ["new"],
+    "featured": true,
+    "featuredOrder": 1
   },
   {
     "id": "archline-xp-2024-windows",
@@ -189,7 +193,8 @@
     "icon": "mdi-cube-outline",
     "purchaseUrl": "",
     "active": true,
-    "sortOrder": 11
+    "sortOrder": 11,
+    "tags": ["popular"]
   },
   {
     "id": "autodesk-infoworks-icm-ultimate-27-windows",
@@ -365,7 +370,10 @@
     "icon": "mdi-cube-outline",
     "purchaseUrl": "",
     "active": true,
-    "sortOrder": 22
+    "sortOrder": 22,
+    "tags": ["updated"],
+    "featured": true,
+    "featuredOrder": 3
   },
   {
     "id": "chaos-v-ray-7-windows",
@@ -1341,7 +1349,10 @@
     "icon": "mdi-cog-outline",
     "purchaseUrl": "",
     "active": true,
-    "sortOrder": 83
+    "sortOrder": 83,
+    "tags": ["updated"],
+    "featured": true,
+    "featuredOrder": 4
   },
   {
     "id": "innovmetric-polyworks-suite-2024-windows",
@@ -1373,7 +1384,10 @@
     "icon": "mdi-cog-outline",
     "purchaseUrl": "",
     "active": true,
-    "sortOrder": 157
+    "sortOrder": 157,
+    "tags": ["new"],
+    "featured": true,
+    "featuredOrder": 2
   },
   {
     "id": "msc-nastran-2026-windows",
@@ -1629,7 +1643,8 @@
     "icon": "mdi-palette-outline",
     "purchaseUrl": "",
     "active": true,
-    "sortOrder": 100
+    "sortOrder": 100,
+    "tags": ["popular"]
   },
   {
     "id": "autodesk-sketchbook-windows",

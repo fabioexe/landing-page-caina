@@ -35,6 +35,10 @@ body {
   -webkit-line-clamp: 2;
 }
 
+.v-application article.product-card--highlighted {
+  border: 2px solid var(--product-card-border-color) !important;
+}
+
 .whatsapp-float-button--reminding {
   animation: whatsapp-gentle-reminder 650ms ease-in-out;
 }
