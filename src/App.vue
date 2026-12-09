@@ -403,7 +403,7 @@ watch(isDark, (dark) => {
                 <div v-if="featuredProducts.length" class="rounded-[24px] border border-slate-200/80 bg-white p-2 shadow-[0_20px_60px_-32px_rgba(15,23,42,0.35)] dark:border-neutral-800 dark:bg-neutral-900 sm:p-3">
                   <v-carousel
                     v-model="featuredIndex"
-                    height="280"
+                    height="460"
                     cycle
                     interval="5000"
                     hide-delimiters
@@ -414,18 +414,20 @@ watch(isDark, (dark) => {
                       v-for="product in featuredProducts"
                       :key="product.id"
                     >
-                      <article class="grid h-full grid-cols-[34%_66%] overflow-hidden rounded-[18px] bg-slate-50 dark:bg-neutral-850">
-                          <div class="flex items-center justify-center bg-white p-4 dark:bg-neutral-950 sm:p-6">
+                      <article class="group grid h-full grid-rows-[38%_62%] overflow-hidden rounded-[18px] bg-slate-50 dark:bg-neutral-850 sm:grid-cols-[40%_60%] sm:grid-rows-1">
+                          <div class="overflow-hidden bg-white p-3 dark:bg-neutral-950 sm:p-6">
                             <img
                               v-if="product.image"
-                              class="h-full max-h-48 w-full object-contain"
+                              class="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-110 motion-reduce:transition-none"
                               :src="getFeaturedImageSrc(product)"
                               :alt="`Imagem de ${product.name}`"
                             />
-                            <v-icon v-else icon="mdi-package-variant-closed" size="64" class="text-slate-300 dark:text-neutral-600" />
+                            <div v-else class="flex h-full items-center justify-center">
+                              <v-icon icon="mdi-package-variant-closed" size="64" class="text-slate-300 dark:text-neutral-600" />
+                            </div>
                           </div>
-                          <div class="flex min-w-0 flex-col justify-between p-4 sm:p-6 lg:flex-row lg:items-center lg:gap-8">
-                            <div>
+                          <div class="flex min-w-0 flex-col justify-between p-4 sm:p-6">
+                            <div class="min-h-0">
                               <div class="flex items-center justify-between gap-2">
                                 <span class="text-xs font-bold uppercase tracking-[0.12em] text-blue-700 dark:text-blue-300">
                                   {{ content.site.hero.visual.highlightLabel }}
@@ -449,17 +451,18 @@ watch(isDark, (dark) => {
                               <p class="mt-2 text-sm leading-6 text-slate-500 dark:text-neutral-400">
                                 {{ product.category }}
                               </p>
+                              <p class="mt-3 text-xs leading-5 text-slate-600 dark:text-neutral-300 sm:text-sm sm:leading-6">
+                                {{ product.description }}
+                              </p>
                             </div>
-                            <div class="mt-4 shrink-0 lg:mt-0 lg:w-56">
-                              <p class="text-2xl font-black text-slate-950 dark:text-white">
+                            <div class="mt-3 flex shrink-0 flex-wrap items-center justify-between gap-3">
+                              <p class="text-xl font-black text-slate-950 dark:text-white sm:text-2xl">
                                 {{ new Intl.NumberFormat('pt-BR', { style: 'currency', currency: product.currency }).format(product.price) }}
                               </p>
                               <v-btn
-                                class="mt-4"
                                 color="primary"
                                 variant="flat"
                                 rounded="lg"
-                                block
                                 append-icon="mdi-arrow-right"
                                 :href="product.purchaseUrl || content.site.contact.whatsapp.href"
                                 target="_blank"

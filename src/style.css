@@ -35,6 +35,28 @@ body {
   -webkit-line-clamp: 2;
 }
 
+.product-card-description {
+  display: -webkit-box;
+  max-height: 2rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  transition: max-height 300ms ease;
+}
+
+.product-card:hover .product-card-description,
+.product-card:focus-within .product-card-description {
+  display: block;
+  max-height: 24rem;
+  -webkit-line-clamp: unset;
+}
+
+.product-card:hover,
+.product-card:focus-within {
+  position: relative;
+  z-index: 1;
+}
+
 .v-application article.product-card--highlighted {
   border: 2px solid var(--product-card-border-color) !important;
 }

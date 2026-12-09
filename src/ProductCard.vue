@@ -82,7 +82,7 @@ function formatPrice() {
 
 <template>
   <article
-    class="flex h-full flex-col rounded-xl border p-3 shadow-sm"
+    class="product-card flex self-start flex-col rounded-xl border p-3 shadow-sm"
     :class="[
       isDark ? 'border-neutral-800 bg-neutral-950' : 'border-slate-200 bg-white',
       { 'product-card--highlighted': cardStyle },
@@ -133,7 +133,7 @@ function formatPrice() {
       />
       <v-icon v-else icon="mdi-image-outline" class="text-slate-400 dark:text-neutral-500" size="32" />
     </div>
-    <p class="product-card-clamp mt-1 min-h-8 text-xs leading-4 text-slate-600 dark:text-neutral-300">
+    <p class="product-card-description mt-1 text-xs leading-4 text-slate-600 dark:text-neutral-300">
       {{ product.description }}
     </p>
     <div class="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-2 dark:border-neutral-800">
