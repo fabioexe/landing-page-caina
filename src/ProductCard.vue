@@ -53,7 +53,7 @@ function formatPrice() {
     <div class="mt-2 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg bg-white">
       <img
         v-if="!imageFailed"
-        class="h-full w-full object-contain"
+        class="h-full w-full object-contain transition-transform duration-300 ease-out hover:scale-105 motion-reduce:transition-none"
         :src="imageSrc"
         :alt="`Imagem de ${product.name}`"
         loading="lazy"
