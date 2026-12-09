@@ -3,7 +3,6 @@
     "brand": "CCRodrigues Informática",
     "navigation": [
       { "label": "Início", "href": "#inicio" },
-      { "label": "Sobre", "href": "#sobre" },
       { "label": "Como funciona", "href": "#como-funciona" },
       { "label": "Serviços", "href": "#servicos" },
       { "label": "Depoimentos", "href": "#depoimentos" },
@@ -14,16 +13,16 @@
       "title": "Encontre as ferramentas certas para seus projetos",
       "description": "Explore um catálogo organizado de recursos e soluções digitais. Consulte as informações e escolha o que combina com as suas necessidades.",
       "primaryCta": { "label": "Explorar catálogo", "href": "#catalogo" },
-      "secondaryCta": { "label": "Conhecer a proposta", "href": "#sobre" },
+      "secondaryCta": { "label": "Como funciona", "href": "#como-funciona" },
       "visual": {
-        "title": "Visão geral",
-        "subtitle": "Conteúdo organizado em um só lugar",
+        "title": "Sua solução completa",
+        "subtitle": "Escolha, instalação e suporte em um só atendimento",
         "highlightLabel": "Destaque da semana",
         "footerLabel": "Explore o catálogo",
         "itemsLabel": "itens",
-        "emptyCatalogLabel": "Adicione itens ao catálogo",
-        "badgeTitle": "Comece com facilidade",
-        "badgeSubtitle": "Informações sempre à mão"
+        "emptyCatalogLabel": "Nossas novidades estarão disponíveis aqui",
+        "badgeTitle": "Instalação acompanhada",
+        "badgeSubtitle": "Orientação humana do início ao fim"
       },
       "highlights": [
         "Informações organizadas",
@@ -31,40 +30,10 @@
         "Conteúdo atualizado"
       ],
       "stats": [
-        { "icon": "mdi-apps", "value": "Vários", "label": "itens no catálogo" },
-        { "icon": "mdi-devices", "value": "Multi", "label": "plataformas" },
-        { "icon": "mdi-shield-check-outline", "value": "Claro", "label": "processo de consulta" },
-        { "icon": "mdi-face-agent", "value": "Humano", "label": "canal de atendimento" }
-      ]
-    },
-    "about": {
-      "eyebrow": "Sobre o projeto",
-      "title": "Uma experiência simples para encontrar o que você procura",
-      "paragraphs": [
-        "Este espaço reúne informações sobre produtos e recursos digitais em uma navegação direta e fácil de consultar.",
-        "Cada item apresenta detalhes, categoria, plataforma e preço. Os produtos ficam organizados em um arquivo JSON separado."
-      ],
-      "features": [
-        {
-          "icon": "mdi-format-list-bulleted",
-          "title": "Tudo organizado",
-          "description": "Itens agrupados em um catálogo de consulta rápida."
-        },
-        {
-          "icon": "mdi-magnify",
-          "title": "Busca simples",
-          "description": "Encontre opções por nome, categoria ou plataforma."
-        },
-        {
-          "icon": "mdi-cellphone-link",
-          "title": "Responsivo",
-          "description": "Layout adaptado para celular, tablet e computador."
-        },
-        {
-          "icon": "mdi-theme-light-dark",
-          "title": "Tema à sua escolha",
-          "description": "Alterne entre aparência clara e modo noturno."
-        }
+        { "icon": "mdi-apps", "value": "Variedade", "label": "de soluções em um só catálogo" },
+        { "icon": "mdi-devices", "value": "Multiplataforma", "label": "opções para Windows e macOS" },
+        { "icon": "mdi-shield-check-outline", "value": "Instalação", "label": "assistida, segura e guiada" },
+        { "icon": "mdi-face-agent", "value": "Atendimento humano", "label": "suporte e acompanhamento real" }
       ]
     },
     "process": {
@@ -174,7 +143,6 @@
     },
     "ui": {
       "catalogButton": "Ver catálogo",
-      "aboutLink": "Saiba como funciona",
       "productCta": "Saiba mais",
       "ratingLabel": "Avaliação demonstrativa de cinco estrelas"
     },

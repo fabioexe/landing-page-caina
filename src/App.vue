@@ -5,6 +5,7 @@ import content from './data/site-content.json'
 import products from './data/products.json'
 import CatalogPage from './CatalogPage.vue'
 import ProductCard from './ProductCard.vue'
+import { getProductTagDetails, getProductTags } from './product-tags.js'
 
 const theme = useTheme()
 const isDark = computed(() => theme.global.current.value.dark)
@@ -31,6 +32,31 @@ const activeProducts = computed(() =>
       }),
     ),
 )
+
+const featuredProducts = computed(() =>
+  activeProducts.value
+    .filter((product) => product.featured)
+    .sort((left, right) =>
+      (left.featuredOrder ?? 999) - (right.featuredOrder ?? 999),
+    ),
+)
+
+const featuredIndex = ref(0)
+
+function getFeaturedImageSrc(product) {
+  const imagePath = product.image || `images/${product.id}.png`
+  return `${import.meta.env.BASE_URL}${imagePath.replace(/^\/+/, '')}`
+}
+
+function moveFeatured(direction) {
+  if (!featuredProducts.value.length) {
+    return
+  }
+
+  featuredIndex.value =
+    (featuredIndex.value + direction + featuredProducts.value.length) %
+    featuredProducts.value.length
+}
 
 const productTypeCounts = computed(() =>
   activeProducts.value.reduce((counts, product) => {
@@ -330,8 +356,8 @@ watch(isDark, (dark) => {
         <section id="inicio" class="relative scroll-mt-20 overflow-hidden">
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-cyan-50 dark:from-neutral-900 dark:via-black dark:to-black" />
           <div class="pointer-events-none absolute -right-36 -top-32 h-96 w-96 rounded-full bg-blue-300/20 blur-3xl dark:bg-neutral-500/10" />
-          <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-32">
-            <div>
+          <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+            <div class="max-w-4xl">
               <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/80 px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm dark:border-neutral-700 dark:bg-neutral-900/80 dark:text-neutral-200">
                 <v-icon icon="mdi-check-decagram" size="18" />
                 {{ content.site.hero.eyebrow }}
@@ -371,100 +397,134 @@ watch(isDark, (dark) => {
               </div>
             </div>
 
-            <div class="relative mx-auto w-full max-w-xl">
-              <div class="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-blue-300/40 to-cyan-200/40 blur-2xl dark:from-neutral-700/20 dark:to-neutral-700/10" />
-              <div class="relative overflow-hidden rounded-3xl border border-white/80 bg-white p-5 shadow-2xl shadow-blue-900/10 dark:border-neutral-800 dark:!bg-neutral-900 sm:p-7">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-neutral-800">
-                  <div class="flex items-center gap-3">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-700 dark:bg-neutral-800 dark:text-neutral-200">
-                      <v-icon icon="mdi-view-dashboard-outline" />
-                    </span>
-                    <div>
-                      <p class="font-bold text-slate-900 dark:text-neutral-100">{{ content.site.hero.visual.title }}</p>
-                      <p class="text-xs text-slate-500 dark:text-neutral-400">{{ content.site.hero.visual.subtitle }}</p>
-                    </div>
-                  </div>
-                  <v-icon class="text-slate-400" icon="mdi-dots-horizontal" />
-                </div>
-                <div class="grid grid-cols-2 gap-3 py-5">
-                  <div
-                    v-for="stat in content.site.hero.stats"
-                    :key="stat.label"
-                    class="rounded-2xl bg-slate-50 p-4 dark:bg-neutral-800"
+            <div class="relative mt-10 w-full">
+              <div class="absolute -inset-4 rounded-[32px] bg-blue-100/50 blur-2xl dark:bg-neutral-800/20" />
+              <div class="relative">
+                <div v-if="featuredProducts.length" class="rounded-[24px] border border-slate-200/80 bg-white p-2 shadow-[0_20px_60px_-32px_rgba(15,23,42,0.35)] dark:border-neutral-800 dark:bg-neutral-900 sm:p-3">
+                  <v-carousel
+                    v-model="featuredIndex"
+                    height="280"
+                    cycle
+                    interval="5000"
+                    hide-delimiters
+                    :show-arrows="false"
+                    class="rounded-[18px]"
                   >
-                    <v-icon class="mb-3 text-blue-600 dark:text-neutral-300" :icon="stat.icon" />
-                    <p class="text-xl font-bold text-slate-900 dark:text-neutral-100">{{ stat.value }}</p>
-                    <p class="mt-1 text-xs text-slate-500 dark:text-neutral-400">{{ stat.label }}</p>
-                  </div>
-                </div>
-                <div class="rounded-2xl bg-blue-600 p-5 text-white dark:bg-neutral-700">
-                  <div class="flex items-center justify-between">
-                    <div>
-                      <p class="text-sm text-blue-100 dark:text-neutral-300">{{ content.site.hero.visual.highlightLabel }}</p>
-                      <p class="mt-1 text-lg font-bold">
-                        {{ activeProducts[0]?.name || content.site.hero.visual.emptyCatalogLabel }}
-                      </p>
+                    <v-carousel-item
+                      v-for="product in featuredProducts"
+                      :key="product.id"
+                    >
+                      <article class="grid h-full grid-cols-[34%_66%] overflow-hidden rounded-[18px] bg-slate-50 dark:bg-neutral-850">
+                          <div class="flex items-center justify-center bg-white p-4 dark:bg-neutral-950 sm:p-6">
+                            <img
+                              v-if="product.image"
+                              class="h-full max-h-48 w-full object-contain"
+                              :src="getFeaturedImageSrc(product)"
+                              :alt="`Imagem de ${product.name}`"
+                            />
+                            <v-icon v-else icon="mdi-package-variant-closed" size="64" class="text-slate-300 dark:text-neutral-600" />
+                          </div>
+                          <div class="flex min-w-0 flex-col justify-between p-4 sm:p-6 lg:flex-row lg:items-center lg:gap-8">
+                            <div>
+                              <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold uppercase tracking-[0.12em] text-blue-700 dark:text-blue-300">
+                                  {{ content.site.hero.visual.highlightLabel }}
+                                </span>
+                                <div class="flex flex-wrap justify-end gap-1">
+                                  <v-chip
+                                    v-for="tag in getProductTags(product)"
+                                    :key="tag"
+                                    size="x-small"
+                                    :color="getProductTagDetails(tag).color"
+                                    variant="flat"
+                                    :prepend-icon="getProductTagDetails(tag).icon"
+                                  >
+                                    {{ getProductTagDetails(tag).label }}
+                                  </v-chip>
+                                </div>
+                              </div>
+                              <h2 class="mt-3 text-lg font-black leading-tight text-slate-950 dark:text-white sm:text-2xl">
+                                {{ product.name }}
+                              </h2>
+                              <p class="mt-2 text-sm leading-6 text-slate-500 dark:text-neutral-400">
+                                {{ product.category }}
+                              </p>
+                            </div>
+                            <div class="mt-4 shrink-0 lg:mt-0 lg:w-56">
+                              <p class="text-2xl font-black text-slate-950 dark:text-white">
+                                {{ new Intl.NumberFormat('pt-BR', { style: 'currency', currency: product.currency }).format(product.price) }}
+                              </p>
+                              <v-btn
+                                class="mt-4"
+                                color="primary"
+                                variant="flat"
+                                rounded="lg"
+                                block
+                                append-icon="mdi-arrow-right"
+                                :href="product.purchaseUrl || content.site.contact.whatsapp.href"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                Consultar programa
+                              </v-btn>
+                            </div>
+                          </div>
+                      </article>
+                    </v-carousel-item>
+                  </v-carousel>
+
+                  <div class="flex items-center justify-between px-2 pt-3">
+                    <div class="flex items-center gap-2" aria-label="Produtos em destaque">
+                      <button
+                          v-for="(product, index) in featuredProducts"
+                          :key="product.id"
+                          type="button"
+                          class="h-1.5 rounded-full transition-all"
+                          :class="featuredIndex === index ? 'w-8 bg-blue-600' : 'w-2 bg-slate-300 dark:bg-neutral-700'"
+                          :aria-label="`Mostrar ${product.name}`"
+                          :aria-pressed="featuredIndex === index"
+                          @click="featuredIndex = index"
+                      />
                     </div>
-                    <v-icon class="text-blue-100 dark:text-neutral-300" icon="mdi-arrow-top-right" size="28" />
-                  </div>
-                  <div class="mt-5 h-2 overflow-hidden rounded-full bg-blue-500 dark:bg-neutral-600">
-                    <div class="h-full w-3/4 rounded-full bg-white" />
-                  </div>
-                  <div class="mt-2 flex justify-between text-xs text-blue-100 dark:text-neutral-300">
-                    <span>{{ content.site.hero.visual.footerLabel }}</span>
-                    <span>{{ activeProducts.length }} {{ content.site.hero.visual.itemsLabel }}</span>
+                    <div v-if="featuredProducts.length > 1" class="flex gap-2">
+                      <button
+                          type="button"
+                          class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition hover:border-blue-300 hover:text-blue-700 dark:border-neutral-700 dark:text-neutral-300"
+                          aria-label="Produto anterior"
+                          @click="moveFeatured(-1)"
+                      >
+                          <v-icon icon="mdi-chevron-left" size="20" />
+                      </button>
+                      <button
+                          type="button"
+                          class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition hover:border-blue-300 hover:text-blue-700 dark:border-neutral-700 dark:text-neutral-300"
+                          aria-label="Próximo produto"
+                          @click="moveFeatured(1)"
+                      >
+                          <v-icon icon="mdi-chevron-right" size="20" />
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div class="absolute -bottom-5 -left-5 hidden items-center gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-3 shadow-xl dark:border-neutral-700 dark:!bg-neutral-800 sm:flex">
-                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-neutral-700 dark:text-neutral-200">
-                  <v-icon icon="mdi-lightning-bolt" />
-                </span>
-                <div>
-                  <p class="text-sm font-bold text-slate-900 dark:text-neutral-100">{{ content.site.hero.visual.badgeTitle }}</p>
-                  <p class="text-xs text-slate-500 dark:text-neutral-400">{{ content.site.hero.visual.badgeSubtitle }}</p>
+                <div v-else class="rounded-[28px] border border-slate-200 bg-white p-8 text-center shadow-xl dark:border-neutral-800 dark:bg-neutral-900">
+                  <v-icon icon="mdi-package-variant-closed" size="48" class="text-slate-300 dark:text-neutral-600" />
+                  <p class="mt-4 font-bold text-slate-900 dark:text-white">{{ content.site.hero.visual.emptyCatalogLabel }}</p>
+                </div>
+
+                <div class="mt-3 flex items-center justify-center gap-5 text-xs text-slate-500 dark:text-neutral-400">
+                  <span class="inline-flex items-center gap-1.5">
+                    <v-icon icon="mdi-shield-check-outline" size="16" class="text-emerald-600" />
+                    Processo seguro
+                  </span>
+                  <span class="h-4 w-px bg-slate-200 dark:bg-neutral-700" />
+                  <span class="inline-flex items-center gap-1.5">
+                    <v-icon icon="mdi-face-agent" size="16" class="text-blue-600" />
+                    Atendimento humano
+                  </span>
                 </div>
               </div>
             </div>
           </div>
-        </section>
-
-        <section id="sobre" class="scroll-mt-20 py-20 sm:py-24">
-          <v-container>
-            <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:items-center">
-              <div class="order-2 lg:order-1">
-                <div class="grid grid-cols-2 gap-4">
-                  <div
-                    v-for="(feature, index) in content.site.about.features"
-                    :key="feature.title"
-                    class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:!bg-neutral-900"
-                    :class="{ 'mt-8': index % 2 === 1 }"
-                  >
-                    <span class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-neutral-800 dark:text-neutral-200">
-                      <v-icon :icon="feature.icon" />
-                    </span>
-                    <h3 class="font-bold text-slate-900 dark:text-neutral-100">{{ feature.title }}</h3>
-                    <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-neutral-400">{{ feature.description }}</p>
-                  </div>
-                </div>
-              </div>
-              <div class="order-1 lg:order-2">
-                <p class="section-eyebrow">{{ content.site.about.eyebrow }}</p>
-                <h2 class="section-title">{{ content.site.about.title }}</h2>
-                <p
-                  v-for="paragraph in content.site.about.paragraphs"
-                  :key="paragraph"
-                  class="mt-5 leading-7 text-slate-600 dark:text-neutral-300"
-                >
-                  {{ paragraph }}
-                </p>
-                <a class="mt-7 inline-flex items-center gap-2 font-semibold text-blue-700 hover:text-blue-800 dark:text-neutral-200 dark:hover:text-white" href="#como-funciona">
-                  {{ content.site.ui.aboutLink }}
-                  <v-icon icon="mdi-arrow-right" size="18" />
-                </a>
-              </div>
-            </div>
-          </v-container>
         </section>
 
         <section id="como-funciona" class="scroll-mt-20 bg-slate-50 py-20 dark:bg-neutral-900/50 sm:py-24">
@@ -708,7 +768,7 @@ watch(isDark, (dark) => {
                   v-for="product in visibleProducts"
                   :key="product.id"
                   :product="product"
-                  :contact-href="content.site.contact.href"
+                  :contact-href="content.site.contact.whatsapp.href"
                 />
               </div>
               <div v-else class="mt-5 rounded-2xl border border-dashed border-slate-300 p-10 text-center dark:border-neutral-700">
