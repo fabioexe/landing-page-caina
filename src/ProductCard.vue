@@ -28,6 +28,15 @@ const imageSrc = computed(() => {
   return `${import.meta.env.BASE_URL}${imagePath.replace(/^\/+/, '')}`
 })
 
+const productContactHref = computed(() => {
+  const message = encodeURIComponent(
+    `Olá! Vim pelo site e gostaria de saber mais sobre o produto: ${props.product.name}.`,
+  )
+  const separator = props.contactHref.includes('?') ? '&' : '?'
+
+  return `${props.contactHref}${separator}text=${message}`
+})
+
 const productTags = computed(() =>
   getProductTags(props.product).map((tag) => ({
     id: tag,
@@ -134,7 +143,7 @@ function formatPrice() {
         variant="flat"
         rounded="lg"
         size="x-small"
-        :href="product.purchaseUrl || contactHref"
+        :href="product.purchaseUrl || productContactHref"
         target="_blank"
         rel="noopener noreferrer"
         :aria-label="`${content.site.ui.productCta}: ${product.name}`"

@@ -768,7 +768,7 @@ watch(isDark, (dark) => {
                   v-for="product in visibleProducts"
                   :key="product.id"
                   :product="product"
-                  :contact-href="content.site.contact.href"
+                  :contact-href="content.site.contact.whatsapp.href"
                 />
               </div>
               <div v-else class="mt-5 rounded-2xl border border-dashed border-slate-300 p-10 text-center dark:border-neutral-700">

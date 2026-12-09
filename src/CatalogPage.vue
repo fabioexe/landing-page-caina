@@ -81,37 +81,51 @@ const visibleProducts = computed(() => {
 
         <div class="mt-8">
           <h2 class="font-bold text-slate-900 dark:text-neutral-100">Categorias</h2>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <button
-              type="button"
-              class="inline-flex min-h-10 items-center gap-2 rounded-lg border px-3 text-sm font-semibold transition-colors"
-              :class="selectedType === 'todos'
-                ? (isDark ? 'border-neutral-500 bg-neutral-700 text-white' : 'border-blue-600 bg-blue-50 text-blue-800')
-                : (isDark ? 'border-neutral-800 text-neutral-300 hover:border-neutral-600' : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300')"
-              :aria-pressed="selectedType === 'todos'"
-              @click="selectedType = 'todos'"
-            >
-              Todas
-              <span class="text-xs opacity-70">{{ activeProducts.length }}</span>
-            </button>
-            <button
+          <div class="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-8">
+            <v-tooltip
               v-for="type in content.site.catalog.types"
               :key="type.id"
-              type="button"
-              class="inline-flex min-h-10 items-center gap-2 rounded-lg border px-3 text-sm font-semibold transition-colors"
-              :class="selectedType === type.id
-                ? (isDark ? 'border-neutral-500 bg-neutral-700 text-white' : 'border-blue-600 bg-blue-50 text-blue-800')
-                : (isDark ? 'border-neutral-800 text-neutral-300 hover:border-neutral-600' : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300')"
-              :aria-pressed="selectedType === type.id"
-              @click="selectedType = type.id"
+              :text="type.label"
+              location="top"
             >
-              {{ type.label }}
-              <span class="text-xs opacity-70">{{ productTypeCounts[type.id] || 0 }}</span>
-            </button>
+              <template #activator="{ props }">
+                <button
+                  v-bind="props"
+                  type="button"
+                  class="flex aspect-square w-full flex-col items-center justify-center gap-0.5 rounded-xl border p-1 text-center transition-colors lg:gap-1 lg:p-2"
+                  :class="selectedType === type.id
+                    ? (isDark ? 'border-neutral-500 bg-neutral-700 text-white' : 'border-blue-600 bg-blue-50 text-blue-800')
+                    : (isDark ? 'border-neutral-800 bg-neutral-950 text-neutral-300 hover:border-neutral-600' : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300')"
+                  :aria-label="`${type.label}: ${productTypeCounts[type.id] || 0} ${productTypeCounts[type.id] === 1 ? 'disponível' : 'disponíveis'}`"
+                  :aria-pressed="selectedType === type.id"
+                  @click="selectedType = type.id"
+                >
+                  <v-icon :icon="type.icon" size="26" />
+                  <span class="max-w-full truncate text-[10px] font-semibold tracking-tight sm:text-xs">
+                    {{ type.shortLabel }}
+                  </span>
+                  <span class="text-[9px] leading-none opacity-70">
+                    {{ productTypeCounts[type.id] || 0 }} {{ productTypeCounts[type.id] === 1 ? 'disponível' : 'disponíveis' }}
+                  </span>
+                </button>
+              </template>
+            </v-tooltip>
           </div>
         </div>
 
         <div class="mt-6 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            class="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors"
+            :class="selectedType === 'todos' && selectedPlatform === 'Todos'
+              ? (isDark ? 'bg-neutral-700 text-white' : 'bg-blue-50 text-blue-800')
+              : (isDark ? 'text-neutral-300 hover:bg-neutral-800' : 'text-slate-600 hover:bg-slate-200')"
+            :aria-pressed="selectedType === 'todos' && selectedPlatform === 'Todos'"
+            @click="selectedType = 'todos'; selectedPlatform = 'Todos'"
+          >
+            <v-icon icon="mdi-view-grid-outline" size="18" />
+            <span>Todos</span>
+          </button>
           <v-text-field
             v-model="searchQuery"
             class="min-w-[220px] flex-1"
